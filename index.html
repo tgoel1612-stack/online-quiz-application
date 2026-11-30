@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .question {
+            background: #f1f5f9;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .question h3 {
+            color: #1e293b;
+        }
+
+        label {
+            display: block;
+            padding: 7px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 5px 0 0;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        #restart {
+            background: #16a34a;
+        }
+
+        #result {
+            text-align: center;
+            color: #16a34a;
+            margin-top: 20px;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Online Quiz Application</h1>
+        <p>Test Your Knowledge!</p>
+    </header>
+
+    <div id="quiz"></div>
+
+    <button id="submit" onclick="submitQuiz()">
+        Submit Quiz
+    </button>
+
+    <button id="restart" onclick="restartQuiz()">
+        Restart Quiz
+    </button>
+
+    <h2 id="result"></h2>
+
+</div>
+
+<script>
+
+    // Quiz Questions and Answers
+
+    const quizData = [
+        {
+            question: "1. What does HTML stand for?",
+            options: [
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyper Tool Multi Language",
+                "Home Text Markup Language"
+            ],
+            answer: 0
+        },
+
+        {
+            question: "2. Which language is used for styling web pages?",
+            options: ["HTML", "CSS", "Python", "C++"],
+            answer: 1
+        },
+
+        {
+            question: "3. Which language makes a website interactive?",
+            options: ["HTML", "CSS", "JavaScript", "SQL"],
+            answer: 2
+        },
+
+        {
+            question: "4. Which tag is used for the largest heading?",
+            options: ["<h6>", "<head>", "<h1>", "<p>"],
+            answer: 2
+        },
+
+        {
+            question: "5. Which symbol is used for comments in JavaScript?",
+            options: ["<!-- -->", "//", "##", "**"],
+            answer: 1
+        }
+    ];
+
+    const quiz = document.getElementById("quiz");
+
+    // Display Questions
+
+    function loadQuiz() {
+
+        quiz.innerHTML = "";
+
+        quizData.forEach((q, index) => {
+
+            let html = `
+                <div class="question">
+                    <h3>${q.question}</h3>
+            `;
+
+            q.options.forEach((option, i) => {
+
+                html += `
+                    <label>
+                        <input type="radio"
+                        name="question${index}"
+                        value="${i}">
+                        ${option}
+                    </label>
+                `;
+
+            });
+
+            html += `</div>`;
+
+            quiz.innerHTML += html;
+
+        });
+
+    }
+
+    // Calculate Score
+
+    function submitQuiz() {
+
+        let score = 0;
+
+        quizData.forEach((q, index) => {
+
+            const selected = document.querySelector(
+                'input[name="question' + index + '"]:checked'
+            );
+
+            if (selected && Number(selected.value) === q.answer) {
+                score++;
+            }
+
+        });
+
+        document.getElementById("result").innerHTML =
+            "Your Final Score: " + score + " / " + quizData.length;
+
+        document.getElementById("submit").disabled = true;
+
+    }
+
+    // Restart Quiz
+
+    function restartQuiz() {
+
+        document.getElementById("result").innerHTML = "";
+
+        document.getElementById("submit").disabled = false;
+
+        loadQuiz();
+
+    }
+
+    // Start Quiz
+
+    loadQuiz();
+
+</script>
+
+</body>
+</html>
+
